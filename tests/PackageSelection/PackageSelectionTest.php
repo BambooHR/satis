@@ -123,31 +123,31 @@ class PackageSelectionTest extends TestCase
         $data = [];
 
         $data['both require false'] = [
-          [],
-          $package,
-          false,
-          false,
+            [],
+            $package,
+            false,
+            false,
         ];
 
         $data['require true'] = [
-          [$link->getTarget() => $link],
-          $package,
-          true,
-          false,
+            [$link->getTarget() => $link],
+            $package,
+            true,
+            false,
         ];
 
         $data['requireDev true'] = [
-          [$devLink->getTarget() => $devLink],
-          $package,
-          false,
-          true,
+            [$devLink->getTarget() => $devLink],
+            $package,
+            false,
+            true,
         ];
 
         $data['both require true'] = [
-          [$link->getTarget() => $link, $devLink->getTarget() => $devLink],
-          $package,
-          true,
-          true,
+            [$link->getTarget() => $link, $devLink->getTarget() => $devLink],
+            $package,
+            true,
+            true,
         ];
 
         return $data;
@@ -1060,8 +1060,8 @@ class PackageSelectionTest extends TestCase
         $rootLink = new Link('top', 'vendor/a', $rootConstraint, Link::TYPE_REQUIRE);
 
         $config = [
-          'only-best-candidates' => true,
-          'require-dependencies' => true,
+            'only-best-candidates' => true,
+            'require-dependencies' => true,
         ];
         $builder = new PackageSelection(new NullOutput(), 'build', $config, false);
         $reflection = new \ReflectionClass(get_class($builder));
