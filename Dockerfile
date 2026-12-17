@@ -1,4 +1,4 @@
-FROM php:8.5.13-cli-alpine AS build
+FROM php:8.5.14-cli-alpine AS build
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
@@ -23,7 +23,7 @@ RUN set -eux ; \
 
 USER nobody
 
-FROM php:8.5.13-cli-alpine
+FROM php:8.5.14-cli-alpine
 
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
